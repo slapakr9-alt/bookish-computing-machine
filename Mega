@@ -1,0 +1,153 @@
+
+html
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d2238">
+<title>Подбор банковской карты и кредита</title>
+<style>
+:root{--bg:#eef1f5;--sf:#fff;--tx:#0d2238;--mut:#5a6b80;--ac:#2457f5;--acx:#fff;--hl:#ffd24a;--hlx:#3a2b00;--ln:#d9e0ea;--soft:#e6ecff;--ok:#12805c;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1727;--sf:#112338;--tx:#eaf0f8;--mut:#93a5bb;--ac:#6b93ff;--acx:#08142a;--ln:#1f3550;--soft:#16294a;--ok:#4cd6a0}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:600px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mut);margin-bottom:12px}
+.hero{background:linear-gradient(150deg,#0d2238 0%,#16396b 100%);color:#fff;border-radius:18px;padding:26px 22px 24px;position:relative;overflow:hidden;margin-bottom:20px}
+.hero h1{font:700 29px/1.15 Georgia,"Times New Roman",serif;margin:0 0 10px;max-width:15em;letter-spacing:-.01em}
+.hero p{margin:0 0 18px;color:#c3d2ea;max-width:24em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{font-size:13px;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+.card{position:absolute;right:-34px;top:18px;width:170px;height:106px;border-radius:12px;background:linear-gradient(135deg,var(--hl),#ff9a5a);transform:rotate(12deg);box-shadow:0 12px 30px rgba(0,0,0,.35);animation:fl 5s ease-in-out infinite;opacity:.95}
+.card::before{content:"";position:absolute;left:14px;top:20px;width:28px;height:21px;border-radius:5px;background:rgba(255,255,255,.55)}
+.card::after{content:"•••• •••• 0000";position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.1em;color:rgba(40,20,0,.7)}
+@keyframes fl{50%{transform:rotate(9deg) translateY(-6px)}}
+@media (max-width:420px){.card{width:120px;height:76px;right:-26px;top:12px}.card::before,.card::after{display:none}.hero h1{font-size:25px;max-width:9em}}
+.step{font-size:13px;color:var(--mut);margin:0 0 4px}
+.bar{height:6px;background:var(--ln);border-radius:3px;margin:0 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .35s}
+h2{font:700 22px/1.25 Georgia,serif;margin:0 0 14px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--ac);background:var(--soft)}
+.opt:active{transform:scale(.99)}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.opt::after{content:"›";margin-left:auto;font-size:24px;color:var(--mut)}
+.opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.link{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}
+.offer{background:var(--sf);border:1.5px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:14px}
+.offer.best{border-color:var(--hl);box-shadow:0 0 0 3px rgba(255,210,74,.25)}
+.badge{display:inline-block;background:var(--hl);color:var(--hlx);font-size:12px;font-weight:700;border-radius:6px;padding:2px 9px;margin-bottom:10px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mono{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font:700 18px Georgia,serif}
+.head h3{margin:0;font-size:17px;line-height:1.25}
+.key{margin:0;color:var(--ac);font-weight:700;font-size:15px}
+.offer ul{list-style:none;margin:0 0 16px;padding:0}
+.offer li{position:relative;padding-left:26px;margin-bottom:6px;color:var(--mut)}
+.offer li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+.btn{display:block;text-align:center;background:var(--ac);color:var(--acx);font-weight:700;text-decoration:none;border-radius:12px;padding:15px;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.terms{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.4}
+.note{font-size:12px;color:var(--mut);border-top:1px solid var(--ln);margin-top:30px;padding-top:14px}
+.note p{margin:0 0 8px}
+.note a{color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.bar i,.opt{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>Реклама</span><span id="adv"></span></div>
+  <header class="hero">
+    <div class="card" aria-hidden="true"></div>
+    <h1>Подберите карту или кредит за минуту</h1>
+    <p>Ответьте на два вопроса и сравните предложения банков под ваш выбор.</p>
+    <ul class="chips"><li>Подбор бесплатный</li><li>Заявка онлайн</li><li>Решение принимает банк</li></ul>
+  </header>
+  <p class="step" id="stp"></p>
+  <div class="bar" aria-hidden="true"><i id="pg"></i></div>
+  <section id="quiz" aria-live="polite"></section>
+  <section id="res" hidden></section>
+  <footer class="note">
+    <p id="legal"></p>
+    <p>Страница носит информационно-рекламный характер и не является публичной офертой. Решение об одобрении принимает банк; итоговые условия, ставки и тарифы указаны на сайте банка.</p>
+    <p><a href="privacy.html">Политика конфиденциальности</a></p>
+  </footer>
+</main>
+<script>
+/* ===== НАСТРОЙКИ: замените на свои данные ===== */
+const CONFIG = {
+  advertiser: "ИП Иванов И. И., ИНН 000000000000",
+  passParams: true, // передавать UTM, sub1..sub5, click_id в оффер
+  offers: [
+    {type:"credit", tags:["grace","free"], name:"Банк А — кредитная карта", key:"до 120 дней без процентов",
+     bullets:["Лимит до 500 000 ₽","Обслуживание от 0 ₽ при условиях банка","Заявка онлайн, решение за несколько минут"],
+     url:"https://example.com/ref-a?offer=credit", erid:"ERID_A", terms:"Ставка от 0% в льготный период, далее по тарифу. Лицензия ЦБ РФ № ___."},
+    {type:"credit", tags:["cashback","rate"], name:"Банк Б — кредитная карта", key:"кэшбэк до 10% в категориях",
+     bullets:["Категории кэшбэка выбираются каждый месяц","Лимит до 700 000 ₽","Бесплатный выпуск"],
+     url:"https://example.com/ref-b?offer=credit", erid:"ERID_B", terms:"Размер кэшбэка и условия — на сайте банка. Лицензия ЦБ РФ № ___."},
+    {type:"debit", tags:["cashback","free"], name:"Банк В — дебетовая карта", key:"кэшбэк до 5% на покупки",
+     bullets:["Выпуск и обслуживание — 0 ₽ при условиях банка","Проценты на остаток по счёту","Доставка курьером или в отделении"],
+     url:"https://example.com/ref-c?offer=debit", erid:"ERID_C", terms:"Условия бонусной программы — на сайте банка. Лицензия ЦБ РФ № ___."},
+    {type:"debit", tags:["rate","grace"], name:"Банк Г — карта с доходом на остаток", key:"до 15% годовых на остаток",
+     bullets:["Накопительный счёт в комплекте","Снятие наличных без комиссии в лимите","Оформление онлайн"],
+     url:"https://example.com/ref-d?offer=debit", erid:"ERID_D", terms:"Ставка зависит от суммы остатка и условий банка. Лицензия ЦБ РФ № ___."},
+    {type:"loan", tags:["rate","free"], name:"Банк Д — кредит наличными", key:"ставка от 9,9% годовых",
+     bullets:["Сумма до 3 000 000 ₽, срок до 7 лет","Без залога — по условиям банка","Досрочное погашение без штрафов"],
+     url:"https://example.com/ref-e?offer=loan", erid:"ERID_E", terms:"Итоговая ставка определяется банком индивидуально. Лицензия ЦБ РФ № ___."}
+  ]
+};
+/* ============================================== */
+const steps=[
+ {k:"type",q:"Что вы хотите оформить?",o:[["credit","💳","Кредитную карту","Деньги банка в пределах лимита"],["debit","🏦","Дебетовую карту","Свои деньги, кэшбэк и процент на остаток"],["loan","💵","Кредит наличными","Фиксированная сумма и срок"]]},
+ {k:"goal",q:"Что для вас важнее всего?",o:[["cashback","💸","Кэшбэк","Возврат части трат"],["grace","⏳","Беспроцентный период","Без процентов при своевременном погашении"],["free","🆓","Бесплатное обслуживание","Без платежей по тарифу при условиях банка"],["rate","📉","Выгодная ставка","Минимальная переплата или максимальный доход"]]}
+];
+const ans={}; let i=0;
+const $=id=>document.getElementById(id);
+$("adv").textContent=CONFIG.advertiser; $("legal").textContent="Рекламодатель: "+CONFIG.advertiser+".";
+const qs=new URLSearchParams(location.search);
+function out(u,erid){
+  const x=new URL(u,location.href);
+  if(CONFIG.passParams) qs.forEach((v,k)=>{ if(!x.searchParams.has(k)) x.searchParams.set(k,v); });
+  if(erid && !x.searchParams.has("erid")) x.searchParams.set("erid",erid);
+  return x.toString();
+}
+function show(){
+  $("pg").style.width=(i/steps.length*100)+"%";
+  $("stp").textContent="Вопрос "+(i+1)+" из "+steps.length; $("stp").hidden=false;
+  const s=steps[i], box=$("quiz"); box.replaceChildren();
+  const h=document.createElement("h2"); h.textContent=s.q; box.append(h);
+  s.o.forEach(([v,ic,t,d])=>{
+    const b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.innerHTML='<span class="ico" aria-hidden="true">'+ic+'</span><span><b>'+t+'</b><small>'+d+'</small></span>';
+    b.onclick=()=>{ans[s.k]=v; i++; i<steps.length?show():result();};
+    box.append(b);
+  });
+  if(i>0){const back=document.createElement("button"); back.className="link"; back.type="button"; back.textContent="Назад"; back.onclick=()=>{i--;show();}; box.append(back);}
+}
+function result(){
+  $("pg").style.width="100%"; $("stp").hidden=true; $("quiz").hidden=true;
+  const r=$("res"); r.hidden=false; r.replaceChildren();
+  const list=CONFIG.offers.filter(o=>o.type===ans.type).sort((a,b)=>b.tags.includes(ans.goal)-a.tags.includes(ans.goal));
+  const h=document.createElement("h2"); h.textContent=list.length?"Предложения по вашему выбору":"Пока нет предложений"; r.append(h);
+  list.forEach((o,n)=>{
+    const d=document.createElement("article"), best=n===0&&o.tags.includes(ans.goal);
+    d.className="offer"+(best?" best":"");
+    d.innerHTML=(best?'<span class="badge">Лучше всего подходит под ваш выбор</span>':"")+
+      '<div class="head"><span class="mono" aria-hidden="true">'+o.name.replace(/^Банк\s+/,"").charAt(0)+'</span><div><h3>'+o.name+'</h3><p class="key">'+o.key+'</p></div></div><ul>'+o.bullets.map(b=>"<li>"+b+"</li>").join("")+"</ul>";
+    const a=document.createElement("a"); a.className="btn"; a.textContent="Перейти на сайт банка";
+    a.href=out(o.url,o.erid); a.target="_blank"; a.rel="sponsored noopener";
+    const t=document.createElement("p"); t.className="terms"; t.textContent=o.terms+" erid: "+o.erid;
+    d.append(a,t); r.append(d);
+  });
+  const again=document.createElement("button"); again.className="link"; again.type="button"; again.textContent="Подобрать заново";
+  again.onclick=()=>{i=0;r.hidden=true;$("quiz").hidden=false;show();}; r.append(again);
+  r.scrollIntoView({block:"start"});
+}
+show();
+</script>
+</body>
+</html>
